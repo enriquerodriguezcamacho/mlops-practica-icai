@@ -37,7 +37,7 @@ with mlflow.start_run():
 
     joblib.dump(model, "model.pkl")
 
-    mlflow.sklearn.log_model(model, name="random-forest-model")
+    mlflow.sklearn.log_model(model, name="random-forest-model", skops_trusted_types=["sklearn.tree._tree.Tree"])
     mlflow.log_param("n_estimators", n_estimators)
     mlflow.log_metric("accuracy", accuracy)
 
