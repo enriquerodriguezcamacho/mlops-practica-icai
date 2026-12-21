@@ -42,7 +42,7 @@ jobs:
           dvc remote modify origin --local password "$DAGSHUB_API_KEY"
           dvc pull -r origin
 
-      - uses: iterative/setup-cml@v1
+      
 
       - name: Run training script
         env:
