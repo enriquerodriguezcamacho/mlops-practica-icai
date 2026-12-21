@@ -1,6 +1,6 @@
 import mlflow
 import mlflow.sklearn
-from sklearn import datasets
+import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
@@ -8,9 +8,9 @@ import joblib
 
 mlflow.set_tracking_uri("https://dagshub.com/enriquerodriguezcamacho/mlops-practica-icai.mlflow")
 
-iris = datasets.load_iris()
-X = iris.data
-y = iris.target
+iris = pd.read_csv("data/iris_dataset.csv")
+X = iris.drop("target", axis=1)
+y = iris["target"]
 
 with mlflow.start_run():
     X_train, X_test, y_train, y_test = train_test_split(
